@@ -30,6 +30,8 @@
       # Used as the default targets by the repository justfile.
       xdg.configFile."dotfiles/host".text = host;
       xdg.configFile."dotfiles/username".text = username;
+      # Used by dfu to find the repository.
+      xdg.configFile."dotfiles/dir".text = configDir;
 
       home.packages =
         with pkgs;
@@ -39,6 +41,7 @@
           fzf
           ripgrep
           cloc
+          self.packages.${system}.dfu
         ]
         ++ lib.optional pkgs.stdenv.isDarwin drs;
     };
