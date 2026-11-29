@@ -9,6 +9,7 @@
       self.profiles.gaming
       self.features.one-password
       self.features.microslop
+      self.features.sudo-password-prompt
       {
         darwin = {
           security.pam.services.sudo_local.enable = true;
