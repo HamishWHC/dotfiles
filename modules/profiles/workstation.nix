@@ -29,6 +29,5 @@
     self.features.utm
     self.features.just
     self.features.secretspec
-    self.features.tailscale
   ];
 }

@@ -6,18 +6,24 @@
     configDir = "/home/hamishwhc/Documents/Projects/dotfiles";
     features = [
       self.profiles.gaming
-      self.features.one-password
+      self.profiles.personal
       {
         homeManager = {
           programs.umbriel.settings.output = {
             # Physical left-to-right order. Positions use logical pixels:
             # 3840 / 1.5 = 2560, so the displays meet at their inner edges.
             "Dell Inc. AW3225QF 67R8YZ3" = {
-              position = [ 0 0 ];
+              position = [
+                0
+                0
+              ];
               scale = 1.5;
             };
             "Samsung Electric Company LS32A70 HNATB00100" = {
-              position = [ 2560 0 ];
+              position = [
+                2560
+                0
+              ];
               scale = 1.5;
             };
           };
@@ -34,8 +40,7 @@
             networking.hostName = "gaming";
 
             # Show the login screen on the main monitor only.
-            services.displayManager.noctalia-greeter.settings.output.name =
-              "Dell Inc. AW3225QF 67R8YZ3";
+            services.displayManager.noctalia-greeter.settings.output.name = "Dell Inc. AW3225QF 67R8YZ3";
 
             boot.loader = {
               efi.canTouchEfiVariables = true;
