@@ -50,6 +50,7 @@
             "browserProfile:com.google.Chrome|Profile 1"
             "browser:org.mozilla.firefox"
             "browser:com.apple.Safari"
+            "privateBrowser:com.google.Chrome"
             "privateBrowser:org.mozilla.firefox"
           ];
         };
