@@ -41,6 +41,18 @@
             "Okta Verify" = 490179405;
           };
         };
+      }
+      {
+        # Velja browser list, including the work Chrome profiles.
+        darwin = { lib, ... }: {
+          system.defaults.CustomUserPreferences."com.sindresorhus.Velja".preferredBrowsers = lib.mkForce [
+            "browserProfile:com.google.Chrome|Default"
+            "browserProfile:com.google.Chrome|Profile 1"
+            "browser:org.mozilla.firefox"
+            "browser:com.apple.Safari"
+            "privateBrowser:org.mozilla.firefox"
+          ];
+        };
 
         homeManager = { config, ... }: {
           home.sessionPath = [
