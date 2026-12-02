@@ -5,6 +5,10 @@
       url = "github:atlassian/homebrew-acli";
       flake = false;
     };
+    homebrew-databricks = {
+      url = "github:databricks/homebrew-tap";
+      flake = false;
+    };
   };
 
   flake.darwinConfigurations.atlassian = self.lib.mkDarwinHost "atlassian" {
@@ -30,12 +34,17 @@
           nix-homebrew = {
             taps = {
               "atlassian/homebrew-acli" = inputs.homebrew-acli;
+              "databricks/homebrew-tap" = inputs.homebrew-databricks;
             };
             trust.formulae = [
               "atlassian/acli/acli"
+              "databricks/tap/databricks"
             ];
           };
-          homebrew.brews = [ "acli" ];
+          homebrew.brews = [
+            "acli"
+            "databricks/tap/databricks"
+          ];
           homebrew.masApps = {
             "MeetingBar" = 1532419400;
             "Okta Verify" = 490179405;

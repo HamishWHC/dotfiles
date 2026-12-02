@@ -41,6 +41,10 @@
       url = "github:homebrew/homebrew-core";
       flake = false;
     };
+    homebrew-databricks = {
+      url = "github:databricks/homebrew-tap";
+      flake = false;
+    };
     homebrew-oomol = {
       url = "github:oomol-lab/homebrew-tap";
       flake = false;
