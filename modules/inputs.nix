@@ -6,19 +6,19 @@
     description = "My personal dotfiles configuration.";
 
     inputs = {
-      nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-      nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+      nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+      nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
       nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
       flake-parts.url = "github:hercules-ci/flake-parts";
       import-tree.url = "github:vic/import-tree";
       wrappers.url = "github:Lassulus/wrappers";
       flake-file.url = "github:vic/flake-file";
       home-manager = {
-        url = "github:nix-community/home-manager/release-26.05";
+        url = "github:nix-community/home-manager/release-26.11";
         inputs.nixpkgs.follows = "nixpkgs-unstable";
       };
       nix-darwin = {
-        url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+        url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
         inputs.nixpkgs.follows = "nixpkgs-unstable";
       };
       nur = {

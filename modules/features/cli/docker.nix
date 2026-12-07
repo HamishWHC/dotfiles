@@ -12,6 +12,9 @@
                 rm "$out/bin/docker"
                 rm "$out/bin/docker-buildx"
                 rm "$out/bin/docker-compose"
+                rm "$out/share/bash-completion/completions/"{kubectl,docker}.bash
+                rm "$out/share/fish/vendor_completions.d/"{kubectl,docker}.fish
+                rm "$out/share/zsh/site-functions/"{_kubectl,_docker}
               '';
             }))
           ])
