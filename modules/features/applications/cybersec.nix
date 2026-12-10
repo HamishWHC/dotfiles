@@ -15,7 +15,7 @@
             ghidra
             wireshark
           ]
-          ++ lib.optional (pkgs.stdenv.isLinux) pkgs.unstable.burpsuite;
+          ++ lib.optional (pkgs.stdenv.hostPlatform.isLinux) pkgs.unstable.burpsuite;
       };
   };
 }

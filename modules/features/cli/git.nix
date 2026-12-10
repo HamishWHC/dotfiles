@@ -26,7 +26,11 @@
         ];
 
         settings = {
-          url."git@bitbucket.org:".insteadOf = "https://bitbucket.org/";
+          # Bitbucket moved SSH to ssh.bitbucket.org; also rewrite existing git@bitbucket.org remotes.
+          url."git@ssh.bitbucket.org:".insteadOf = [
+            "https://bitbucket.org/"
+            "git@bitbucket.org:"
+          ];
           url."git@github.com:".insteadOf = "https://github.com/";
           # Git uses the longest matching rule, so this keeps Noctalia's public
           # plugin and template fetches on HTTPS instead of prompting for SSH keys.

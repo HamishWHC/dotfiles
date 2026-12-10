@@ -59,7 +59,7 @@
             rm = "rm -I";
             cdgr = "cd \"$(git rev-parse --show-toplevel)\"";
             restart = "exec \"$SHELL\"";
-            flush-dns = lib.mkIf pkgs.stdenv.isDarwin "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder";
+            flush-dns = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder";
           };
 
           plugins = [

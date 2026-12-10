@@ -81,17 +81,17 @@
       # The VS Code package's CLI resolves its app bundle in the Nix store, while
       # Home Manager copies the bundle into Applications. Point the CLI at that
       # installed copy so macOS does not treat them as separate applications.
-      home.packages = lib.optional pkgs.stdenv.isDarwin (lib.hiPrio vscodeCli);
+      home.packages = lib.optional pkgs.stdenv.hostPlatform.isDarwin (lib.hiPrio vscodeCli);
       programs.vscode.enable = true;
       # On Linux both editors install the same lib/vscode tree, which collides in
       # the profile. Each launcher uses its own store path, so either can win.
       # On macOS they are separate app bundles, and the CLI shim above must win.
       programs.vscode.package =
-        if pkgs.stdenv.isLinux then lib.hiPrio pkgs.unstable.vscode else pkgs.unstable.vscode;
+        if pkgs.stdenv.hostPlatform.isLinux then lib.hiPrio pkgs.unstable.vscode else pkgs.unstable.vscode;
       programs.vscodium = shared;
       programs.zsh.shellAliases.cdf = "code ${configDir}";
 
-      home.file = lib.mkIf (pkgs.stdenv.isDarwin) {
+      home.file = lib.mkIf (pkgs.stdenv.hostPlatform.isDarwin) {
         "Library/Services/Open in Visual Studio Code.workflow".source =
           ./${"Open in Visual Studio Code.workflow"};
       };

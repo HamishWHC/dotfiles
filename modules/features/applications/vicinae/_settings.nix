@@ -14,7 +14,7 @@ let
 
   # The Claude adapter otherwise runs the generic Linux binary it downloads,
   # which NixOS cannot execute, so point it at the Nix-built CLI.
-  claudeEnv = lib.optionalString pkgs.stdenv.isLinux "${lib.getExe' pkgs.coreutils "env"} CLAUDE_CODE_EXECUTABLE=${lib.getExe pkgs.unstable.claude-code} ";
+  claudeEnv = lib.optionalString pkgs.stdenv.hostPlatform.isLinux "${lib.getExe' pkgs.coreutils "env"} CLAUDE_CODE_EXECUTABLE=${lib.getExe pkgs.unstable.claude-code} ";
 in
 {
   # Shortcuts live in Vicinae's data rather than its settings. They are added

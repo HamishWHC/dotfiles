@@ -246,7 +246,7 @@
         pkgs,
         ...
       }:
-      lib.mkIf pkgs.stdenv.isDarwin {
+      lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         # Menu bar items. nix-darwin's controlcenter options cannot express
         # "Show When Active", so write the raw ByHost values instead.
         # 2 = Show When Active, 8 = hidden, 18 = Always Show.

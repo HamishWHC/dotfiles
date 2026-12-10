@@ -39,7 +39,7 @@ in
         ...
       }:
       let
-        inherit (pkgs.stdenv) isDarwin isLinux;
+        inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
         json = pkgs.formats.json { };
         jq = lib.getExe pkgs.jq;
         sed = lib.getExe pkgs.gnused;

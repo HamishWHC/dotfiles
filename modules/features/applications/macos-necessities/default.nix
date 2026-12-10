@@ -6,7 +6,7 @@
         self.features.shottr.homeManager
       ];
 
-      home.packages = lib.mkIf (pkgs.stdenv.isDarwin) (
+      home.packages = lib.mkIf (pkgs.stdenv.hostPlatform.isDarwin) (
         with pkgs;
         [
           unstable.hexfiend

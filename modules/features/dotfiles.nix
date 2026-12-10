@@ -43,6 +43,6 @@
           cloc
           self.packages.${system}.dfu
         ]
-        ++ lib.optional pkgs.stdenv.isDarwin drs;
+        ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin drs;
     };
 }

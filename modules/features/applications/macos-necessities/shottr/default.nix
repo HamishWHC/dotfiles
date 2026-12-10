@@ -47,7 +47,7 @@
         # Installed by the Homebrew cask below, into Homebrew's default appdir.
         app = "/Applications/Shottr.app";
       in
-      lib.mkIf pkgs.stdenv.isDarwin {
+      lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         sops.secrets.shottr-license-key = {
           key = "shottr_license_key";
           mode = "0400";

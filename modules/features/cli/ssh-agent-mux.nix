@@ -23,7 +23,7 @@
       '';
 
       install =
-        if pkgs.stdenv.isDarwin then
+        if pkgs.stdenv.hostPlatform.isDarwin then
           ''
             # The installer invokes launchctl by name, but Home Manager's
             # activation PATH excludes macOS system commands.
@@ -55,7 +55,7 @@
 
       # Removes a service left by an earlier generation that enabled the mux.
       uninstall =
-        if pkgs.stdenv.isDarwin then
+        if pkgs.stdenv.hostPlatform.isDarwin then
           ''
             if [ -e ${lib.escapeShellArg plist} ]; then
               run /bin/launchctl unload -w ${lib.escapeShellArg plist} || true

@@ -84,7 +84,7 @@ let
 
   utmGuestHomeModule =
     { lib, pkgs, ... }:
-    lib.mkIf pkgs.stdenv.isLinux {
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       programs.umbriel.settings = {
         # See WLR_NO_HARDWARE_CURSORS; this is Umbriel's own setting.
         input.cursor.hardware_cursor = false;

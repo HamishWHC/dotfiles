@@ -6,11 +6,11 @@
       ...
     }:
     {
-      home.packages = lib.mkIf pkgs.stdenv.isDarwin [
+      home.packages = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin [
         pkgs.firefox-bin-unwrapped
       ];
 
-      home.activation.firefoxLegacyProfiles = lib.mkIf pkgs.stdenv.isDarwin (
+      home.activation.firefoxLegacyProfiles = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
         lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           run /bin/launchctl setenv MOZ_LEGACY_PROFILES 1
         ''
@@ -18,7 +18,7 @@
 
       programs.firefox = {
         enable = true;
-        package = if pkgs.stdenv.isDarwin then null else pkgs.firefox;
+        package = if pkgs.stdenv.hostPlatform.isDarwin then null else pkgs.firefox;
 
         policies = {
           # No AI, ty.

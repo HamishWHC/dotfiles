@@ -14,13 +14,13 @@
       {
         config = lib.mkMerge [
           {
-            home.packages = lib.mkIf (pkgs.stdenv.isLinux) [
+            home.packages = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux) [
               pkgs.unstable._1password-gui
             ];
 
             dotfiles.ssh-client.agents = [
               (
-                if pkgs.stdenv.isDarwin then
+                if pkgs.stdenv.hostPlatform.isDarwin then
                   "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
                 else
                   "~/.1password/agent.sock"
@@ -30,7 +30,7 @@
 
           # Only hosts with the Umbriel desktop have this option.
           (lib.optionalAttrs (options ? programs.umbriel) {
-            programs.umbriel.settings = lib.mkIf pkgs.stdenv.isLinux {
+            programs.umbriel.settings = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
               # Tray only, so the SSH agent and Quick Access are available.
               # After Noctalia, which provides the tray.
               general.autostart = lib.mkAfter [ "1password --silent" ];

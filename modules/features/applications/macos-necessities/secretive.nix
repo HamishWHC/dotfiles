@@ -7,7 +7,7 @@
         pkgs,
         ...
       }:
-      lib.mkIf (pkgs.stdenv.isDarwin) {
+      lib.mkIf (pkgs.stdenv.hostPlatform.isDarwin) {
         dotfiles.ssh-client.agents = [
           "${config.home.homeDirectory}/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
         ];

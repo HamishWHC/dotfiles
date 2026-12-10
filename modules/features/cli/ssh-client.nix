@@ -43,7 +43,7 @@
             };
 
             # Bitbucket is a special snowflake and doesn't support multiplexing.
-            "bitbucket.org" = {
+            "ssh.bitbucket.org" = {
               ControlMaster = "no";
             };
 
@@ -61,7 +61,7 @@
               ControlPath = "~/.ssh/sockets/%r@%h:%p";
               ServerAliveInterval = 60;
               ControlPersist = "1m";
-              UseKeychain = lib.mkIf (pkgs.stdenv.isDarwin) "yes";
+              UseKeychain = lib.mkIf (pkgs.stdenv.hostPlatform.isDarwin) "yes";
 
               # Ghostty SSH Compat
               SetEnv = {

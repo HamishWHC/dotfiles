@@ -77,7 +77,7 @@ let
   '';
 in
 {
-  config = lib.mkIf pkgs.stdenv.isLinux {
+  config = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     home.packages = [ browser ];
     home.sessionVariables.BROWSER = "${browser}/bin/default-browser";
     xdg.mimeApps = {

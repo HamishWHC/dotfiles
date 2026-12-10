@@ -9,7 +9,7 @@
       }:
       let
         licenseDirectory =
-          if pkgs.stdenv.isDarwin then
+          if pkgs.stdenv.hostPlatform.isDarwin then
             "${config.home.homeDirectory}/Library/Application Support/com.aptakube.Aptakube"
           else
             throw "Aptakube license setup: the Linux license path is not yet known; remove the Aptakube feature from this host until it is configured.";

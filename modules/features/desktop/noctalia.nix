@@ -116,16 +116,16 @@ in
           inputs.noctalia.homeModules.default
         ];
 
-        home.pointerCursor = lib.mkIf pkgs.stdenv.isLinux {
+        home.pointerCursor = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           package = pkgs.bibata-cursors;
           name = "Bibata-Modern-Classic";
           size = 24;
           gtk.enable = true;
           x11.enable = true;
         };
-        gtk.enable = lib.mkIf pkgs.stdenv.isLinux true;
+        gtk.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
 
-        programs.noctalia = lib.mkIf pkgs.stdenv.isLinux {
+        programs.noctalia = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           enable = true;
           package = osConfig.programs.noctalia.package;
           settings = {
@@ -179,7 +179,7 @@ in
         };
 
         # The desktop profile is shared with Darwin hosts.
-        programs.umbriel = lib.mkIf pkgs.stdenv.isLinux {
+        programs.umbriel = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           enable = true;
           # The NixOS module installs the compositor.
           package = null;
