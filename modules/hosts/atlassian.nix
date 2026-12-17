@@ -111,6 +111,10 @@
       {
         # Devenv SSH config handling
         homeManager = { lib, ... }: {
+          # Atlassian's endpoint rules block replacing ~/.ssh/config, so write
+          # the generated config beside it to be synced in manually.
+          home.file.".ssh/config".target = ".ssh/nix_config";
+
           programs.ssh = {
             includes = lib.mkBefore [
               "dns_host_config"
