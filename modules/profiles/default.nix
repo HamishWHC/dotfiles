@@ -22,5 +22,6 @@
     self.features.ssh-client
     self.features.fonts
     self.features.rclone
+    self.features.envsubst
   ];
 }

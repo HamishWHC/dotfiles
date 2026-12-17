@@ -65,6 +65,15 @@
         };
       }
       {
+        # Build envsubst from Go source instead of using the binary cache.
+        homeManager = { pkgs, ... }: {
+          dotfiles.envsubst.package = pkgs.envsubst.overrideAttrs {
+            allowSubstitutes = false;
+            preferLocalBuild = true;
+          };
+        };
+      }
+      {
         # KITT kubeconfig handling
         homeManager =
           {
