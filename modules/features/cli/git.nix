@@ -46,6 +46,7 @@
         Thumbs.db
         node_modules
         _scratch
+        .claude/.cc-writes
       '';
     };
 }

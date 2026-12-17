@@ -5,6 +5,7 @@
 
     # IDE
     self.features.vscode
+    self.features.zed
 
     # Runtimes and Language Tooling
     self.features.bun
