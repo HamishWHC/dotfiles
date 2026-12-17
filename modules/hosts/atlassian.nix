@@ -50,6 +50,7 @@
             "Okta Verify" = 490179405;
           };
         };
+        homeManager.dotfiles.browsers.chromium.enable = false;
       }
       {
         # Leave Velja's browser prompt list unmanaged on this host.

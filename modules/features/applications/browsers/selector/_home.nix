@@ -1,6 +1,8 @@
 { config, lib, pkgs, osConfig, ... }:
 let
+  chromiumEnabled = config.dotfiles.browsers.chromium.enable;
   firefox = config.programs.firefox.finalPackage;
+  choiceIds = [ "firefox" "firefox-private" ] ++ lib.optionals chromiumEnabled [ "chromium" "chromium-private" ];
   browser = pkgs.writeShellApplication {
     name = "default-browser";
     runtimeInputs = [ pkgs.coreutils ];
@@ -13,7 +15,7 @@ let
 
       if [[ "''${1:-}" == --set ]]; then
         case "''${2:-}" in
-          firefox|firefox-private|chromium|chromium-private) ;;
+          ${lib.concatStringsSep "|" choiceIds}) ;;
           *) echo 'Invalid browser choice' >&2; exit 1 ;;
         esac
         mkdir -p "$state_dir"
@@ -34,8 +36,10 @@ let
 
       # Keep URLs as separate arguments, never shell code.
       case "$choice" in
+      ${lib.optionalString chromiumEnabled ''
         chromium) exec ${pkgs.ungoogled-chromium}/bin/chromium -- "$@" ;;
         chromium-private) exec ${pkgs.ungoogled-chromium}/bin/chromium --incognito -- "$@" ;;
+      ''}
         firefox-private)
           # Each URL needs its own private-window flag; trailing bare URLs
           # can otherwise be handled by Firefox as ordinary browsing requests.
@@ -61,9 +65,13 @@ let
   ];
   firefoxIcon = "${firefox}/share/icons/hicolor/48x48/apps/firefox.png";
   chromiumIcon = "${pkgs.ungoogled-chromium}/share/icons/hicolor/48x48/apps/chromium.png";
+  chromiumChoices = lib.optionalString chromiumEnabled ''
+    { id = "chromium", label = "Chromium", icon = "${chromiumIcon}" },
+    { id = "chromium-private", label = "Chromium Incognito", icon = "${chromiumIcon}", private = true },
+  '';
   common = pkgs.replaceVars ./common.luau {
     browserCommand = "${browser}/bin/default-browser";
-    inherit firefoxIcon chromiumIcon;
+    inherit firefoxIcon chromiumChoices;
   };
   plugin = pkgs.runCommand "noctalia-browser-selector" { } ''
     mkdir -p "$out"
@@ -72,7 +80,7 @@ let
     cp ${./panel.luau} "$out/panel.luau"
     cp ${common} "$out/common.luau"
     test -f ${firefoxIcon}
-    test -f ${chromiumIcon}
+    ${lib.optionalString chromiumEnabled "test -f ${chromiumIcon}"}
     ${osConfig.programs.noctalia.package}/bin/noctalia plugins lint "$out"
   '';
 in

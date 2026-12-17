@@ -3,9 +3,7 @@ M.command = "@browserCommand@"
 M.choices = {
   { id = "firefox", label = "Firefox", icon = "@firefoxIcon@" },
   { id = "firefox-private", label = "Firefox Private", icon = "@firefoxIcon@", private = true },
-  { id = "chromium", label = "Chromium", icon = "@chromiumIcon@" },
-  { id = "chromium-private", label = "Chromium Incognito", icon = "@chromiumIcon@", private = true },
-}
+@chromiumChoices@}
 
 function M.current()
   local root = noctalia.getenv("XDG_STATE_HOME")

@@ -1,20 +1,29 @@
 { self, ... }: {
   flake.features.browsers = {
-    darwin = {
+    darwin = { config, lib, username, ... }: {
       imports = [ self.features.velja.darwin ];
-      homebrew = {
-        casks = [ "ungoogled-chromium" ];
-      };
+
+      homebrew.casks = lib.mkIf config.home-manager.users.${username}.dotfiles.browsers.chromium.enable [
+        "ungoogled-chromium"
+      ];
     };
-    homeManager = { lib, pkgs, ... }: {
+    homeManager = { config, lib, pkgs, ... }: {
       imports = [
         self.features.firefox.homeManager
         ./selector/_home.nix
       ];
 
+      options.dotfiles.browsers.chromium.enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Whether to install Ungoogled Chromium.";
+      };
+
       # Stable, because Hydra builds unstable's aarch64-linux Chromium late and
       # compiling it locally takes hours.
-      home.packages = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux) [ pkgs.ungoogled-chromium ];
+      config.home.packages = lib.mkIf (
+        pkgs.stdenv.hostPlatform.isLinux && config.dotfiles.browsers.chromium.enable
+      ) [ pkgs.ungoogled-chromium ];
     };
   };
 }
