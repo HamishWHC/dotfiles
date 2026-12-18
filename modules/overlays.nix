@@ -1,5 +1,15 @@
 { self, inputs, ... }:
 {
+  # Flake-parts' default perSystem pkgs has no overlays; add unstable for custom packages.
+  perSystem =
+    { system, ... }:
+    {
+      _module.args.pkgs = import inputs.nixpkgs {
+        inherit system;
+        overlays = [ self.overlays.unstable ];
+      };
+    };
+
   flake.overlays.unstable = final: prev: {
     unstable = import inputs.nixpkgs-unstable {
       system = prev.stdenv.hostPlatform.system;

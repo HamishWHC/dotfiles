@@ -7,7 +7,7 @@
         runtimeInputs = [
           pkgs.git
           pkgs.gum
-          pkgs.just
+          pkgs.unstable.just
         ];
         text = ''
           dir_file="''${XDG_CONFIG_HOME:-$HOME/.config}/dotfiles/dir"
