@@ -110,10 +110,16 @@
       }
       {
         # Devenv SSH config handling
-        homeManager = { lib, ... }: {
-          # Atlassian's endpoint rules block replacing ~/.ssh/config, so write
-          # the generated config beside it to be synced in manually.
-          home.file.".ssh/config".target = ".ssh/nix_config";
+        homeManager = { config, lib, ... }: {
+          # Atlassian's endpoint rules block Nix from writing anything in
+          # ~/.ssh, so print a command to sync the generated config manually.
+          home.file.".ssh/config".enable = false;
+          home.activation.createSshSocketDirectory = lib.mkForce (lib.hm.dag.entryAfter [ "writeBoundary" ] "");
+          home.activation.printSshConfigSync =
+            lib.hm.dag.entryAfter [ "linkGeneration" "writeBoundary" ] ''
+              noteEcho "To sync the Nix-generated SSH config, run:"
+              echo "  cp ${config.home.file.".ssh/config".source} ~/.ssh/config"
+            '';
 
           programs.ssh = {
             includes = lib.mkBefore [
