@@ -105,11 +105,15 @@
 		"metrics": false,
 		"anthropic_retention": false,
 	},
+	"auto_install_extensions": {
+		"material-icon-theme": true,
+		"nix": true,
+	},
 	"base_keymap": "Zed",
 	"icon_theme": {
 		"mode": "system",
 		"light": "Zed (Default)",
-		"dark": "Zed (Default)",
+		"dark": "Material Icon Theme",
 	},
 	"ui_font_size": 16.0,
 	"buffer_font_size": 12.0,
