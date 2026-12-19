@@ -8,11 +8,7 @@
         ...
       }:
       let
-        licenseDirectory =
-          if pkgs.stdenv.hostPlatform.isDarwin then
-            "${config.home.homeDirectory}/Library/Application Support/com.aptakube.Aptakube"
-          else
-            throw "Aptakube license setup: the Linux license path is not yet known; remove the Aptakube feature from this host until it is configured.";
+        licenseDirectory = "${config.home.homeDirectory}/Library/Application Support/com.aptakube.Aptakube";
         setupLicense = pkgs.writeShellApplication {
           name = "setup-aptakube-license";
           runtimeInputs = [
@@ -22,7 +18,8 @@
           text = builtins.readFile ./setup-license.sh;
         };
       in
-      {
+      # Skipped on Linux until the license path there is known.
+      lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         home.packages = [ pkgs.unstable.aptakube ];
 
         sops.secrets.aptakube-license-key = {

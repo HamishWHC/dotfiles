@@ -5,9 +5,10 @@
     # };
 
     homeManager =
-      { pkgs, ... }:
+      { pkgs, lib, ... }:
       {
-        home.packages = [
+        # Discord has no aarch64-linux build.
+        home.packages = lib.optionals (!(with pkgs.stdenv.hostPlatform; isLinux && isAarch64)) [
           pkgs.unstable.discord
         ];
       };
