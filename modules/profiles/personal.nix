@@ -4,5 +4,6 @@
     self.features.one-password
     self.features.tailscale
     self.features.sudo-password-prompt
+    self.features.thunderbird
   ];
 }
