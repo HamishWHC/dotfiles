@@ -1,10 +1,8 @@
 {
   flake.features.thaw = {
-    darwin = { host, ... }: {
+    darwin = {
       homebrew.casks = [
-        # TODO: Temporary. The atlassian host is on an older macOS that the
-        # beta doesn't support; drop this once it's upgraded.
-        (if host == "atlassian" then "thaw" else "thaw@beta")
+        "thaw@beta"
       ];
 
       system.defaults.CustomUserPreferences."com.stonerl.Thaw" = {
