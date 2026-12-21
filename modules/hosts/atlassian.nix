@@ -67,6 +67,16 @@
         };
       }
       {
+        # DX AI Code Metrics (aicodemetricsd): verify pushes using local
+        # remote-tracking refs instead of polling `git ls-remote` over SSH,
+        # which triggers a Secretive signing request every ~15s for local
+        # branches that haven't been pushed yet. Credentials come from managed
+        # preferences, so the daemon never needs to write this file.
+        homeManager.home.file.".aicodemetrics/config.json".text = builtins.toJSON {
+          push_verification = "local";
+        };
+      }
+      {
         # Build envsubst from Go source instead of using the binary cache.
         homeManager = { pkgs, ... }: {
           dotfiles.envsubst.package = pkgs.envsubst.overrideAttrs {
