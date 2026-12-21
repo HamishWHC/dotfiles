@@ -1,18 +1,34 @@
 {
-  flake.features.velja.darwin = { config, lib, username, ... }: {
-    homebrew.masApps."Velja" = 1607635845;
+  flake.features.velja.darwin =
+    { config, lib, ... }:
+    let
+      cfg = config.dotfiles.velja;
+      # Lowest priority first, then by identifier so ties are stable.
+      ordered = lib.sort (
+        a: b:
+        if cfg.preferredBrowsers.${a} == cfg.preferredBrowsers.${b} then
+          a < b
+        else
+          cfg.preferredBrowsers.${a} < cfg.preferredBrowsers.${b}
+      ) (lib.attrNames cfg.preferredBrowsers);
+    in
+    {
+      options.dotfiles.velja.preferredBrowsers = lib.mkOption {
+        type = lib.types.attrsOf lib.types.int;
+        default = { };
+        description = ''
+          Velja browser identifiers (from its preferredBrowsers array) mapped to
+          their priority in the prompt list, lowest first.
+        '';
+      };
 
-    # Canonical identifiers from Velja 3.2.4's preferredBrowsers array.
-    # The user's current default browser, rules and profiles remain local.
-    system.defaults.CustomUserPreferences."com.sindresorhus.Velja".preferredBrowsers = [
-      "browser:org.mozilla.firefox"
-    ]
-    ++ lib.optionals config.home-manager.users.${username}.dotfiles.browsers.chromium.enable [
-      "browser:org.chromium.Chromium"
-    ]
-    ++ [
-      "browser:com.apple.Safari"
-      "privateBrowser:org.mozilla.firefox"
-    ];
-  };
+      config = {
+        homebrew.masApps."Velja" = 1607635845;
+
+        dotfiles.velja.preferredBrowsers."browser:com.apple.Safari" = 30;
+
+        # The user's current default browser, rules and profiles remain local.
+        system.defaults.CustomUserPreferences."com.sindresorhus.Velja".preferredBrowsers = ordered;
+      };
+    };
 }

@@ -51,6 +51,7 @@
           };
         };
         homeManager.dotfiles.browsers.chromium.enable = false;
+        homeManager.dotfiles.browsers.firefox.configure = false;
       }
       {
         # Leave Velja's browser prompt list unmanaged on this host.

@@ -1,9 +1,7 @@
 local M = {}
 M.command = "@browserCommand@"
 M.choices = {
-  { id = "firefox", label = "Firefox", icon = "@firefoxIcon@" },
-  { id = "firefox-private", label = "Firefox Private", icon = "@firefoxIcon@", private = true },
-@chromiumChoices@}
+@choices@}
 
 function M.current()
   local root = noctalia.getenv("XDG_STATE_HOME")
@@ -11,7 +9,7 @@ function M.current()
     root = noctalia.getenv("HOME") .. "/.local/state"
   end
   local raw = noctalia.readFile(root .. "/default-browser/choice")
-  local id = raw and string.match(raw, "^%s*(%S+)") or "firefox"
+  local id = raw and string.match(raw, "^%s*(%S+)") or M.choices[1].id
   for _, choice in ipairs(M.choices) do
     if choice.id == id then return choice end
   end
