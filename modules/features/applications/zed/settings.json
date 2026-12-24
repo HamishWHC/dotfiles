@@ -41,6 +41,8 @@
 	},
 	"colorize_brackets": true,
 	"inlay_hints": {
+		"show_type_hints": false,
+		"show_value_hints": true,
 		"show_background": true,
 		"enabled": true,
 	},
@@ -121,6 +123,14 @@
 		"mode": "system",
 		"light": "One Light",
 		"dark": "VS Code Dark+ (Custom)",
+	},
+	"lsp": {
+		"vtsls": {
+			"settings": {
+				"typescript": { "tsdk": "node_modules/typescript/lib" },
+				"vtsls": { "autoUseWorkspaceTsdk": true },
+			},
+		},
 	},
 	"hidden_files": [".claude/.cc-writes"],
 }
