@@ -9,6 +9,7 @@
       self.profiles.gaming
       self.profiles.personal
       self.features.microslop
+      self.features.xcode
       {
         darwin = {
           security.pam.services.sudo_local.enable = true;
