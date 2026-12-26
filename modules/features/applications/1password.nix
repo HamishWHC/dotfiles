@@ -1,8 +1,16 @@
 {
   flake.features.one-password = {
-    darwin = {
-      homebrew.casks = [ "1password" ];
-    };
+    darwin =
+      { pkgs, ... }:
+      {
+        homebrew.casks = [ "1password" ];
+
+        # Installs the CLI to /usr/local/bin/op, where app integration expects it.
+        programs._1password = {
+          enable = true;
+          package = pkgs.unstable._1password-cli;
+        };
+      };
 
     homeManager =
       {
@@ -16,6 +24,7 @@
           {
             home.packages = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux) [
               pkgs.unstable._1password-gui
+              pkgs.unstable._1password-cli
             ];
 
             dotfiles.ssh-client.agents = [
