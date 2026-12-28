@@ -3,7 +3,7 @@
     { pkgs, ... }:
     {
       home.packages = [
-        (pkgs.callPackage ./_package.nix { })
+        pkgs.custom.talosctl
       ];
     };
 }
