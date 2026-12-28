@@ -21,6 +21,7 @@
     self.features.aws
     self.features.terraform
     self.features.kube
+    self.features.talosctl
     self.features.aptakube
 
     # Misc
