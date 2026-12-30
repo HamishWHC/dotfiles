@@ -13,3 +13,7 @@
 
 - `SETUP.md` contains only strictly necessary manual steps to reach a configured macOS system.
 - Do not add validation checklists, troubleshooting, implementation details, or instructions to verify Nix-managed settings. This also applies when backlog tickets request post-switch checks in `SETUP.md`.
+
+## Git
+
+- Commit small package and config changes directly to `main`; no branch needed. Use a branch when a change is large or risky enough to warrant one.
