@@ -19,7 +19,7 @@
           kubectx
           kubecm
           kubernetes-helm
-          kapp
+          unstable.kapp
           kbld
           yq
           config.dotfiles.kube.k3d.package
